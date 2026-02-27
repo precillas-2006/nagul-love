@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love Nagul 💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    text-align:center;
+    color:white;
+    background:linear-gradient(270deg, red, orange, yellow, green, blue, indigo, violet);
+    background-size:1400% 1400%;
+    animation:rainbow 15s ease infinite;
+}
+
+@keyframes rainbow{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.section{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    transition:1s;
+}
+
+.hidden{
+    opacity:0;
+    pointer-events:none;
+}
+
+h1{
+    font-size:42px;
+    text-shadow:0 0 25px white;
+}
+
+button{
+    padding:14px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:15px;
+    transition:0.3s;
+}
+
+#yes{
+    background:#ff0080;
+    color:white;
+    box-shadow:0 0 25px #ff0080;
+}
+
+#yes:hover{
+    transform:scale(1.2);
+    box-shadow:0 0 40px #ff0080;
+}
+
+#no{
+    background:black;
+    color:white;
+    position:absolute;
+}
+
+canvas{
+    position:absolute;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+.flash{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:white;
+    opacity:0;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<div id="page1" class="section">
+    <h1>My Dearest Nagul 💕</h1>
+    <p id="typing"></p>
+    <button onclick="goPage2()">Enter My Heart 💖</button>
+</div>
+
+<div id="page2" class="section hidden">
+    <h1>You Are My Everything 💞</h1>
+    <p>You are not just my lover… you are my peace, my smile, my forever.</p>
+    <p>Every heartbeat of mine says your name Nagul 💓</p>
+    <button onclick="goPage3()">One Last Question 💍</button>
+</div>
+
+<div id="page3" class="section hidden">
+    <h1>Nagul 💖</h1>
+    <h2>Will You Stay With Me Forever? 💍</h2>
+    <button id="yes" onclick="celebrate()">YES MY LOVE 💕</button>
+    <button id="no">No 🙈</button>
+</div>
+
+<canvas id="canvas"></canvas>
+<div id="flash" class="flash"></div>
+
+<script>
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let stars=[];
+let fireworks=[];
+let hearts=[];
+
+/* Typing Effect */
+let text="I created this magical universe only for you... because you are my forever 💜";
+let i=0;
+function type(){
+    if(i<text.length){
+        document.getElementById("typing").innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(type,50);
+    }
+}
+type();
+
+/* Star Animation */
+for(let i=0;i<200;i++){
+    stars.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        size:Math.random()*2,
+        speed:Math.random()*0.5
+    });
+}
+
+/* Navigation */
+function goPage2(){
+    document.getElementById("music").play();
+    page1.classList.add("hidden");
+    page2.classList.remove("hidden");
+}
+function goPage3(){
+    page2.classList.add("hidden");
+    page3.classList.remove("hidden");
+}
+
+/* NO button escape */
+document.getElementById("no").addEventListener("mouseover",function(){
+    this.style.top=Math.random()*80+"%";
+    this.style.left=Math.random()*80+"%";
+});
+
+/* Celebration */
+function celebrate(){
+    page3.innerHTML="<h1 style='font-size:55px;'> luvyuhh mine 💕😙</h1><h2>You are my forever babee💞</h2>";
+    lightning();
+    for(let i=0;i<7;i++){
+        setTimeout(createFirework,i*400);
+    }
+    createHearts();
+}
+
+/* Fireworks */
+function createFirework(){
+    let x=Math.random()*canvas.width;
+    let y=Math.random()*canvas.height/2;
+    for(let i=0;i<120;i++){
+        fireworks.push({
+            x:x,
+            y:y,
+            angle:Math.random()*2*Math.PI,
+            speed:Math.random()*8+2,
+            size:Math.random()*3+2,
+            color:"hsl("+Math.random()*360+",100%,60%)"
+        });
+    }
+}
+
+/* Bigger Heart Rain */
+function createHearts(){
+    for(let i=0;i<70;i++){
+        hearts.push({
+            x:Math.random()*canvas.width,
+            y:Math.random()*canvas.height,
+            speed:Math.random()*3+1,
+            size:Math.random()*25+20
+        });
+    }
+}
+
+/* Lightning */
+function lightning(){
+    let flash=document.getElementById("flash");
+    flash.style.opacity="0.9";
+    setTimeout(()=>{flash.style.opacity="0";},200);
+}
+
+/* Animation Loop */
+function animate(){
+    ctx.fillStyle="rgba(0,0,0,0.2)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    stars.forEach(s=>{
+        ctx.fillStyle="white";
+        ctx.fillRect(s.x,s.y,s.size,s.size);
+        s.y+=s.speed;
+        if(s.y>canvas.height) s.y=0;
+    });
+
+    fireworks.forEach(f=>{
+        f.x+=Math.cos(f.angle)*f.speed;
+        f.y+=Math.sin(f.angle)*f.speed;
+        f.speed*=0.96;
+        ctx.beginPath();
+        ctx.arc(f.x,f.y,f.size,0,Math.PI*2);
+        ctx.fillStyle=f.color;
+        ctx.fill();
+    });
+
+    hearts.forEach(h=>{
+        ctx.font=h.size+"px Arial";
+        ctx.fillText("💖",h.x,h.y);
+        h.y+=h.speed;
+        if(h.y>canvas.height) h.y=0;
+    });
+
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
